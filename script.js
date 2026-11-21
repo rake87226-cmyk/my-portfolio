@@ -16,7 +16,8 @@ addEventListener('pointermove',e=>{const g=$('#glow');g.style.left=e.clientX+'px
 const tl=$('#tilt');if(tl){tl.addEventListener('pointermove',e=>{const r=tl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tl.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`});
 tl.addEventListener('pointerleave',()=>tl.style.transform='');}
 const heroArt=$('#heroArt');if(heroArt){heroArt.addEventListener('pointermove',e=>{const r=heroArt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const card=heroArt.querySelector('.portrait-card');card.style.transform=`perspective(1000px) rotateY(${x*16}deg) rotateX(${-y*16}deg) translateY(-10px)`;});heroArt.addEventListener('pointerleave',()=>{const card=heroArt.querySelector('.portrait-card');card.style.transform='';});}
-$('#menu').onclick=()=>$('#links').classList.toggle('open');
-$$('.links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+const menu=$('#menu'),links=$('#links');
+menu.onclick=()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')};
+$$('.links a').forEach(a=>a.onclick=()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation menu')});
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#msg').textContent)}catch(e){}
  $('#toast').classList.add('on');setTimeout(()=>$('#toast').classList.remove('on'),2200);window.open('https://www.linkedin.com/in/rakeshsl','_blank','noopener')};
